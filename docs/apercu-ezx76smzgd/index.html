@@ -267,9 +267,9 @@
   .stores .contact{position:relative;left:auto;top:auto;margin:-150px auto 0;transform:translate(calc(var(--sx0,0px) + var(--tx,0px)),calc(var(--py,0px) + var(--ty,0px))) rotate(var(--rot,2deg))}
   .stores .store:nth-child(odd) .contact{--rot:-2deg;--sx0:-18px}
   .stores .store:nth-child(even) .contact{--rot:2deg;--sx0:18px;animation-delay:-6s}
-  .contact .avatar-empty{width:60px;height:60px;border-radius:50%;flex:none;background:repeating-conic-gradient(#ECEAF2 0 25%,#F7F6FA 0 50%) 0 0/12px 12px}
-  .contact .todo{color:#85848C}
-  .contact .btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
+  .nowrap{white-space:nowrap}
+  .store-photo .ph-leuze{object-position:50% 42%}   /* enseigne « Librairie » visible */
+  .contact .head img{box-shadow:0 0 0 1px rgba(17,15,57,.06)}   /* logo sur fond blanc : léger contour pour détacher le rond */
 
   /* Tampon (dans le héro, en bas à droite) */
   .stamp{position:absolute;z-index:2;right:clamp(16px,3.4vw,56px);bottom:clamp(20px,4cqh,48px);width:clamp(96px,9.4vw,156px);height:clamp(96px,9.4vw,156px);filter:drop-shadow(0 10px 36px rgba(17,15,57,.22))}   /* tampon du 18 novembre : ombre Figma (y 10, flou 18) */
@@ -527,6 +527,7 @@
     .legal{flex-direction:column;align-items:center;gap:20px}
     .stores{gap:40px}
     .stores .contact{margin-top:-96px;--sx0:0px}
+    .store-photo .ph-leuze{object-position:50% 100%}   /* l'enseigne reste visible au-dessus de la carte */
   }
 </style>
 </head>
@@ -836,21 +837,22 @@
           </div>
         </div>
       </article>
-      <!-- Librairie à Leuze : nom, adresse, horaires, réseaux et photos à recevoir (emplacements provisoires) -->
       <article class="store" aria-labelledby="store-leuze">
         <div class="store-photo float" style="--dur:11s;--delay:-4s;--float:-6px">
-          <div class="ph ph-empty" role="img" aria-label="Photo de la librairie à venir">Photo de la librairie à venir</div>
+          <img src="../assets/v2/vitrine-librairie-leuze.jpg" alt="La librairie Etienne-Leroy à Leuze (Éghezée)" width="959" height="959" loading="lazy" class="ph ph-leuze">
         </div>
-        <div class="contact" data-aimant="repousse">
+        <div class="contact" data-aimant="repousse" data-hours='{"0":[],"1":[[390,1080]],"2":[[390,1080]],"3":[[390,1080]],"4":[[390,1080]],"5":[[390,1080]],"6":[[390,1080]]}'>
           <div class="head">
-            <span class="avatar-empty" aria-hidden="true"></span>
-            <div><h3 class="name" id="store-leuze">Librairie <br><span class="todo">(nom à venir)</span></h3></div>
+            <img src="../assets/v2/avatar-librairie-leuze.jpg" alt="" width="180" height="180" loading="lazy">
+            <div><h3 class="name" id="store-leuze">Librairie <br><span class="nowrap">Etienne-Leroy</span></h3></div>
           </div>
           <div class="row">
-            <address>Leuze<br><span class="todo">Adresse à venir</span></address>
+            <address>Chaussée de Namur 186<br>5310 Leuze, Éghezée</address>
+            <span class="status" hidden><span class="dot"><img src="../assets/v2/statut-ouvert.svg" alt="" width="26" height="26"></span><span class="status-text">Ouvert</span></span>
           </div>
           <div class="ctas">
-            <a class="btn btn-ghost" aria-disabled="true">Itinéraire</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chauss%C3%A9e%20de%20Namur%20186%2C%205310%20%C3%89ghez%C3%A9e%2C%20Belgique" target="_blank" rel="noopener">Itinéraire</a>
+            <a class="icon-btn" href="https://www.facebook.com/librairie.etienneleroy/" target="_blank" rel="noopener" aria-label="Facebook de la librairie Etienne-Leroy"><img src="../assets/v2/facebook.svg" alt="" width="25" height="25"></a>
           </div>
         </div>
       </article>
