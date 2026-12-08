@@ -255,6 +255,26 @@
   .icon-btn{width:58px;min-height:56px;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid var(--navy);border-radius:60px;transition:background .2s ease}
   .icon-btn:hover{background:var(--pink-100)}
 
+  /* Points de vente (proposition, 2 boutiques ou plus) : une vitrine par boutique, sa carte posée à cheval
+     sur le bas de la photo, inclinée en alternance. La grille passe à la ligne toute seule (3e boutique, mobile). */
+  .stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:56px 56px;width:min(1016px,100%);padding-top:30px;align-items:start}
+  .store{position:relative;display:flex;flex-direction:column;align-items:center}
+  .store-photo{position:relative;isolation:isolate;width:100%}
+  .store-photo::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(129deg,#CDBFF7 5%,#F39CEC 105%);filter:blur(52px);opacity:.35}
+  .store-photo .ph{display:block;width:100%;height:clamp(260px,30vw,400px);border:12px solid #fff;border-radius:24px;object-fit:cover;object-position:50% 0;background:#fff;box-shadow:0 0 48px rgba(17,15,57,.02)}
+  /* Photo pas encore reçue : damier, comme les emplacements des maquettes */
+  .store-photo .ph-empty{display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#ECEAF2 0 25%,#F7F6FA 0 50%) 0 0/28px 28px;color:#85848C;font-family:var(--f-display);font-weight:500;font-size:16px}
+  .stores .contact{position:relative;left:auto;top:auto;margin:-150px auto 0;transform:translate(calc(var(--sx0,0px) + var(--tx,0px)),calc(var(--py,0px) + var(--ty,0px))) rotate(var(--rot,2deg))}
+  .stores .store:nth-child(odd) .contact{--rot:-2deg;--sx0:-18px}
+  .stores .store:nth-child(even) .contact{--rot:2deg;--sx0:18px;animation-delay:-6s}
+  .nowrap{white-space:nowrap}
+  .contact .tel{color:inherit;text-decoration:none;white-space:nowrap}
+  .contact .tel:hover{text-decoration:underline}
+  .store-photo .ph-leuze{object-position:50% 42%}   /* enseigne « Librairie » visible */
+  .contact .head img{box-shadow:0 0 0 1px rgba(17,15,57,.06)}   /* logo sur fond blanc : léger contour pour détacher le rond */
+  /* Boutiques empilées (une colonne, jusqu'à 919 px) : carte centrée sur sa photo, sans décalage */
+  @media (max-width:919px){.stores .store:nth-child(n) .contact{--sx0:0px}}
+
   /* Tampon (dans le héro, en bas à droite) */
   .stamp{position:absolute;z-index:2;right:clamp(16px,3.4vw,56px);bottom:clamp(20px,4cqh,48px);width:clamp(96px,9.4vw,156px);height:clamp(96px,9.4vw,156px);filter:drop-shadow(0 10px 36px rgba(17,15,57,.22))}   /* tampon du 18 novembre : ombre Figma (y 10, flou 18) */
   @media (min-width:601px) and (max-width:860px){.stamp{bottom:118px}}   /* au-dessus de la pilule de navigation */
@@ -509,6 +529,9 @@
     .contact .ctas{order:5;width:100%;flex-wrap:wrap;justify-content:center;gap:12px}
     .contact .ctas .btn{flex:1 1 100%}
     .legal{flex-direction:column;align-items:center;gap:20px}
+    .stores{gap:40px}
+    .stores .contact{margin-top:-96px}
+    .store-photo .ph-leuze{object-position:50% 100%}   /* l'enseigne reste visible au-dessus de la carte */
   }
 </style>
 </head>
@@ -796,29 +819,47 @@
   <section class="wrap where" id="ou-me-trouver" aria-labelledby="where-title">
     <span class="pill pill-grey rv">Points de vente</span>
     <h2 id="where-title" class="rv">Mes bijoux, en vrai !</h2>
-    <p class="lead rv">Envie de voir les reflets de la résine avant de craquer ? Les créations Tête Fière sont disponibles dans une seule boutique. D'autres adresses arrivent bientôt !</p>
-    <div class="photos">
-      <div class="photos-frame float" style="--dur:10s;--float:-6px">
-        <div class="photos-inner">
-          <img src="../assets/v2/boucles-chat.jpg" alt="Des boucles d'oreilles têtes de chat nacrées sur anneaux dorés, tenues entre deux doigts" width="1024" height="1365" loading="lazy">
-          <img src="../assets/v2/vitrine-rose-enseigne.jpg" alt="La vitrine de Rose, Concept Store à Huy" width="1024" height="1335" loading="lazy">
+    <p class="lead rv">Envie de voir les reflets de la résine avant de craquer ? Les créations Tête Fière vous attendent dans deux boutiques, à Huy et à Leuze.</p>
+    <div class="stores">
+      <article class="store" aria-labelledby="store-rose">
+        <div class="store-photo float" style="--dur:10s;--float:-6px">
+          <img class="ph" src="../assets/v2/vitrine-rose-enseigne.jpg" alt="La vitrine de Rose, Concept Store à Huy" width="1024" height="1335" loading="lazy">
         </div>
-      </div>
-      <div class="contact" data-aimant="repousse">
-        <div class="head">
-          <img src="../assets/v2/avatar-rose.jpg" alt="" width="180" height="180" loading="lazy">
-          <div><p class="name">Rose <br>Concept Store</p></div>
+        <div class="contact" data-aimant="repousse" data-hours='{"0":[[600,840]],"1":[],"2":[[660,1080]],"3":[[600,1080]],"4":[[660,1080]],"5":[[660,1080]],"6":[[600,1080]]}'>
+          <div class="head">
+            <img src="../assets/v2/avatar-rose.jpg" alt="" width="180" height="180" loading="lazy">
+            <div><h3 class="name" id="store-rose">Rose <br>Concept Store</h3></div>
+          </div>
+          <div class="row">
+            <address>24 Grand Place, Huy<br>Belgium, 4500<br><a class="tel" href="tel:+32491317477">0491 31 74 77</a></address>
+            <span class="status" hidden><span class="dot"><img src="../assets/v2/statut-ouvert.svg" alt="" width="26" height="26"></span><span class="status-text">Ouvert</span></span>
+          </div>
+          <div class="ctas">
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Grand%20Place%2024%2C%204500%20Huy%2C%20Belgique" target="_blank" rel="noopener">Itinéraire</a>
+            <a class="icon-btn" href="https://www.instagram.com/roseconceptstorehuy" target="_blank" rel="noopener" aria-label="Instagram de Rose, Concept Store"><img src="../assets/v2/instagram.svg" alt="" width="22" height="22"></a>
+            <a class="icon-btn" href="https://www.facebook.com/roseconceptstorehuy" target="_blank" rel="noopener" aria-label="Facebook de Rose, Concept Store"><img src="../assets/v2/facebook.svg" alt="" width="25" height="25"></a>
+          </div>
         </div>
-        <div class="row">
-          <address>24 Grand Place, Huy<br>Belgium, 4500</address>
-          <span class="status" id="status" hidden><span class="dot"><img id="status-dot" src="../assets/v2/statut-ouvert.svg" alt="" width="26" height="26"></span><span id="status-text">Ouvert</span></span>
+      </article>
+      <article class="store" aria-labelledby="store-leuze">
+        <div class="store-photo float" style="--dur:11s;--delay:-4s;--float:-6px">
+          <img src="../assets/v2/vitrine-librairie-leuze.jpg" alt="La librairie Etienne-Leroy à Leuze (Éghezée)" width="959" height="959" loading="lazy" class="ph ph-leuze">
         </div>
-        <div class="ctas">
-          <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Grand%20Place%2024%2C%204500%20Huy%2C%20Belgique" target="_blank" rel="noopener">Itinéraire</a>
-          <a class="icon-btn" href="https://www.instagram.com/roseconceptstorehuy" target="_blank" rel="noopener" aria-label="Instagram de Rose, Concept Store"><img src="../assets/v2/instagram.svg" alt="" width="22" height="22"></a>
-          <a class="icon-btn" href="https://www.facebook.com/roseconceptstorehuy" target="_blank" rel="noopener" aria-label="Facebook de Rose, Concept Store"><img src="../assets/v2/facebook.svg" alt="" width="25" height="25"></a>
+        <div class="contact" data-aimant="repousse" data-hours='{"0":[],"1":[[390,1080]],"2":[[390,1080]],"3":[[390,1080]],"4":[[390,1080]],"5":[[390,1080]],"6":[[390,1080]]}'>
+          <div class="head">
+            <img src="../assets/v2/avatar-librairie-leuze.jpg" alt="" width="180" height="180" loading="lazy">
+            <div><h3 class="name" id="store-leuze">Librairie <br><span class="nowrap">Etienne-Leroy</span></h3></div>
+          </div>
+          <div class="row">
+            <address>Chaussée de Namur 186<br>5310 Leuze, Éghezée<br><a class="tel" href="tel:+3281511269">081 51 12 69</a></address>
+            <span class="status" hidden><span class="dot"><img src="../assets/v2/statut-ouvert.svg" alt="" width="26" height="26"></span><span class="status-text">Ouvert</span></span>
+          </div>
+          <div class="ctas">
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chauss%C3%A9e%20de%20Namur%20186%2C%205310%20%C3%89ghez%C3%A9e%2C%20Belgique" target="_blank" rel="noopener">Itinéraire</a>
+            <a class="icon-btn" href="https://www.facebook.com/librairie.etienneleroy/" target="_blank" rel="noopener" aria-label="Facebook de la librairie Etienne-Leroy"><img src="../assets/v2/facebook.svg" alt="" width="25" height="25"></a>
+          </div>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
@@ -1408,7 +1449,7 @@
 
   /* Défilement : menu collant, carte de Rose, fin de page (un seul calcul par image) */
   var hero = document.querySelector('.hero'), nav = document.querySelector('.nav');
-  var photos = document.querySelector('.photos'), card = document.querySelector('.contact');
+  var storeCards = [].map.call(document.querySelectorAll('.stores .store'), function (st) { return { ref: st.querySelector('.store-photo'), card: st.querySelector('.contact') }; });
   var fin = document.querySelector('.finale'), foot = document.querySelector('.site-footer');
   var scrollRaf = 0;
   function onScroll() {
@@ -1418,13 +1459,15 @@
     var out = hero.getBoundingClientRect().bottom <= 0;
     if (out !== nav.classList.contains('is-fixed')) nav.classList.toggle('is-fixed', out);
     if (still) return;
-    // Carte de Rose : se décale à son rythme par rapport au cadre des photos
-    var r = photos.getBoundingClientRect();
-    if (r.bottom > -200 && r.top < vh + 200) {
-      var k = window.innerWidth > 900 ? -0.14 : -0.07;
-      var py = Math.max(-70, Math.min(14, (r.top + r.height / 2 - vh / 2) * k));   // s'arrête de descendre tôt
-      card.style.setProperty('--py', py.toFixed(1) + 'px');
-    }
+    // Cartes des boutiques : chacune se décale à son rythme par rapport à sa photo
+    storeCards.forEach(function (sc, n) {
+      var r = sc.ref.getBoundingClientRect();
+      if (r.bottom > -200 && r.top < vh + 200) {
+        var k = (window.innerWidth > 900 ? -0.14 : -0.07) * (n % 2 ? 0.8 : 1);
+        var py = Math.max(-70, Math.min(14, (r.top + r.height / 2 - vh / 2) * k));   // s'arrête de descendre tôt
+        sc.card.style.setProperty('--py', py.toFixed(1) + 'px');
+      }
+    });
     // Fin de page : e passe de 1 (bloc encore sous l'écran) à 0 (bas de page atteint)
     var f = fin.getBoundingClientRect();
     finE = 1 - Math.max(0, Math.min(1, (vh - f.top) / f.height));
@@ -1542,20 +1585,23 @@
     onceVisible(foot, 0.6, function () { setTimeout(function () { runWrite(lList, 1300); }, 150); });
   }
 
-  /* Statut d'ouverture de Rose, Concept Store (heure de Bruxelles) */
-  var HOURS = { 0: [[600, 840]], 1: [], 2: [[660, 1080]], 3: [[600, 1080]], 4: [[660, 1080]], 5: [[660, 1080]], 6: [[600, 1080]] };
+  /* Statut d'ouverture de chaque boutique qui a des horaires (data-hours, en minutes, heure de Bruxelles) */
   var DAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-  var status = document.getElementById('status'), dot = document.getElementById('status-dot'), txt = document.getElementById('status-text');
+  var stores = [].map.call(document.querySelectorAll('.contact[data-hours]'), function (c) {
+    return { hours: JSON.parse(c.getAttribute('data-hours')), el: c.querySelector('.status'), dot: c.querySelector('.status .dot img'), txt: c.querySelector('.status-text') };
+  });
   function update() {
     try {
       var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Brussels', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
       var p = {}; parts.forEach(function (x) { p[x.type] = x.value; });
       var day = DAYS[p.weekday], min = parseInt(p.hour, 10) * 60 + parseInt(p.minute, 10);
-      var open = (HOURS[day] || []).some(function (r) { return min >= r[0] && min < r[1]; });
-      txt.textContent = open ? 'Ouvert' : 'Fermé';
-      dot.src = '../assets/v2/' + (open ? 'statut-ouvert.svg' : 'statut-ferme.svg');
-      status.hidden = false;
-    } catch (e) { status.hidden = true; }
+      stores.forEach(function (st) {
+        var open = (st.hours[day] || []).some(function (r) { return min >= r[0] && min < r[1]; });
+        st.txt.textContent = open ? 'Ouvert' : 'Fermé';
+        st.dot.src = '../assets/v2/' + (open ? 'statut-ouvert.svg' : 'statut-ferme.svg');
+        st.el.hidden = false;
+      });
+    } catch (e) { stores.forEach(function (st) { st.el.hidden = true; }); }
   }
   update();
   setInterval(update, 60000);
