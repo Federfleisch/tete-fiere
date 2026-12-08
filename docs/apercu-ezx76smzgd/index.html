@@ -268,8 +268,12 @@
   .stores .store:nth-child(odd) .contact{--rot:-2deg;--sx0:-18px}
   .stores .store:nth-child(even) .contact{--rot:2deg;--sx0:18px;animation-delay:-6s}
   .nowrap{white-space:nowrap}
+  .contact .tel{color:inherit;text-decoration:none;white-space:nowrap}
+  .contact .tel:hover{text-decoration:underline}
   .store-photo .ph-leuze{object-position:50% 42%}   /* enseigne « Librairie » visible */
   .contact .head img{box-shadow:0 0 0 1px rgba(17,15,57,.06)}   /* logo sur fond blanc : léger contour pour détacher le rond */
+  /* Boutiques empilées (une colonne, jusqu'à 919 px) : carte centrée sur sa photo, sans décalage */
+  @media (max-width:919px){.stores .store:nth-child(n) .contact{--sx0:0px}}
 
   /* Tampon (dans le héro, en bas à droite) */
   .stamp{position:absolute;z-index:2;right:clamp(16px,3.4vw,56px);bottom:clamp(20px,4cqh,48px);width:clamp(96px,9.4vw,156px);height:clamp(96px,9.4vw,156px);filter:drop-shadow(0 10px 36px rgba(17,15,57,.22))}   /* tampon du 18 novembre : ombre Figma (y 10, flou 18) */
@@ -526,7 +530,7 @@
     .contact .ctas .btn{flex:1 1 100%}
     .legal{flex-direction:column;align-items:center;gap:20px}
     .stores{gap:40px}
-    .stores .contact{margin-top:-96px;--sx0:0px}
+    .stores .contact{margin-top:-96px}
     .store-photo .ph-leuze{object-position:50% 100%}   /* l'enseigne reste visible au-dessus de la carte */
   }
 </style>
@@ -847,7 +851,7 @@
             <div><h3 class="name" id="store-leuze">Librairie <br><span class="nowrap">Etienne-Leroy</span></h3></div>
           </div>
           <div class="row">
-            <address>Chaussée de Namur 186<br>5310 Leuze, Éghezée</address>
+            <address>Chaussée de Namur 186<br>5310 Leuze, Éghezée<br><a class="tel" href="tel:+3281511269">081 51 12 69</a></address>
             <span class="status" hidden><span class="dot"><img src="../assets/v2/statut-ouvert.svg" alt="" width="26" height="26"></span><span class="status-text">Ouvert</span></span>
           </div>
           <div class="ctas">
